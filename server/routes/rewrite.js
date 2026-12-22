@@ -30,29 +30,31 @@ router.post('/', async (req, res) => {
   res.flushHeaders();
 
   try {
-    const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+
+const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${apiKey}`
+  },
+  body: JSON.stringify({
+    model: 'openai/gpt-oss-120b',
+    messages: [
+      {
+        role: 'system',
+        content: 'You are an expert at adapting text complexity. Rewrite texts naturally and fluently. Output ONLY the rewritten text — no commentary, no explanations, no preamble.'
       },
-      body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        messages: [
-          {
-            role: 'system',
-            content: 'You are an expert at adapting text complexity. Rewrite texts naturally and fluently. Output ONLY the rewritten text — no commentary, no explanations, no preamble.'
-          },
-          {
-            role: 'user',
-            content: prompt
-          }
-        ],
-        max_tokens: 1024,
-        temperature: 0.7,
-        stream: true
-      })
-    });
+      {
+        role: 'user',
+        content: prompt
+      }
+    ],
+    max_completion_tokens: 1024,
+    reasoning_effort: 'low',
+    stream: true
+  })
+});
+
 
     if (!groqRes.ok) {
       const err = await groqRes.json();
