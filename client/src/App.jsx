@@ -5,7 +5,7 @@ import { OutputBox } from './components/OutputBox'
 import { useDebounce } from './hooks/useDebounce'
 import { DEBOUNCE_MS } from './constants/levels'
 
-const API_URL = 'https://tldr-me-server.onrender.com'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
 
 const styles = {
   app: { maxWidth: '860px', margin: '0 auto', padding: '2.5rem 1.5rem 5rem', position: 'relative', zIndex: 1 },
@@ -123,7 +123,7 @@ export default function App() {
           <OutputBox output={output} isLoading={isLoading} error={error} copied={copied} onCopy={handleCopy} />
         </main>
         <footer style={styles.footer}>
-          powered by llama 3.3 · groq · 100% free
+          powered by GPT-OSS 120B · Groq
         </footer>
       </div>
     </>
